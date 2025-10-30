@@ -1,0 +1,19 @@
+namespace ToDoAppp.Domain.Entities;
+
+public class TodoItem
+{
+    
+    public int Id { get; set; } //Oto artn IP
+    public string Title { get; set; } = null!;
+    public string? Description { get; set; } //Açıklama
+    
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+   
+    //Statu ilişki IsCompleted kalktı- Foreign Key
+    public int StatusId { get; set; }
+    public TodoStatus Status { get; set; } = null!;
+    
+    //Category Ekleme
+    public int CategoryId { get; set; }
+    public Category Category { get; set; } = null!;
+}

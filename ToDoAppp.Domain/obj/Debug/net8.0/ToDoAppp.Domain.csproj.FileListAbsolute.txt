@@ -1,0 +1,11 @@
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/bin/Debug/net8.0/ToDoAppp.Domain.deps.json
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/bin/Debug/net8.0/ToDoAppp.Domain.dll
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/bin/Debug/net8.0/ToDoAppp.Domain.pdb
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/obj/Debug/net8.0/ToDoAppp.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/obj/Debug/net8.0/ToDoAppp.Domain.AssemblyInfoInputs.cache
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/obj/Debug/net8.0/ToDoAppp.Domain.AssemblyInfo.cs
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/obj/Debug/net8.0/ToDoAppp.Domain.csproj.CoreCompileInputs.cache
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/obj/Debug/net8.0/ToDoAppp.Domain.dll
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/obj/Debug/net8.0/refint/ToDoAppp.Domain.dll
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/obj/Debug/net8.0/ToDoAppp.Domain.pdb
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/obj/Debug/net8.0/ref/ToDoAppp.Domain.dll

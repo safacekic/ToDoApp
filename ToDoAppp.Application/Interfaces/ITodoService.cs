@@ -1,0 +1,17 @@
+using ToDoAppp.Domain.Entities;
+using ToDoAppp.Application.Dtos;
+namespace ToDoAppp.Application.Interfaces;
+
+public interface ITodoService
+{
+    Task<List<TodoItem>> GetAllAsync();
+    Task<TodoItem?> GetByIdAsync(int id);
+    Task CreateAsync(TodoItem item);
+    Task UpdateAsync(TodoItem item);
+    Task DeleteAsync(int id);
+    
+    
+    Task<List<TodoItemDto>> GetAllWithStatusAsync();
+    Task<TodoItemDto?> GetByIdWithStatusAsync(int id);
+
+}
