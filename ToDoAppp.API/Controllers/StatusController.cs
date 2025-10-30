@@ -6,7 +6,7 @@ using ToDoAppp.Shared.Helpers;
 namespace ToDoAppp.API.Controllers
 {
     [ApiController]
-    [Route("api/status")]
+    [Route("api/statuses")]
     public class StatusController : ControllerBase
     {
         private readonly IStatusService _service;

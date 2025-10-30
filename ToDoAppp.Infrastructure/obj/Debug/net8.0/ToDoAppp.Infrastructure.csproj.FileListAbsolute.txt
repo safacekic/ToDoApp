@@ -17,3 +17,4 @@
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.pdb
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.genruntimeconfig.cache
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ref/ToDoAppp.Infrastructure.dll
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.sourcelink.json

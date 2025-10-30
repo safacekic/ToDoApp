@@ -7,7 +7,9 @@ using System.Linq;
 using System.Threading.Tasks;
 
 [ApiController]
-[Route("api/todo")]
+[Route("api/todos")]
+
+
 public class TodoController : ControllerBase
 {
     private readonly ITodoService _service;

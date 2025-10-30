@@ -4,7 +4,8 @@ using ToDoAppp.Infrastructure.Data;
 using ToDoAppp.Domain.Entities;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/categories")]
+
 public class CategoriesController : ControllerBase
 {
     private readonly TodoDbContext _context;
