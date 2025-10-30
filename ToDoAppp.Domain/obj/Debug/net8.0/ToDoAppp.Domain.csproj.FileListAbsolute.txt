@@ -9,3 +9,4 @@
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/obj/Debug/net8.0/refint/ToDoAppp.Domain.dll
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/obj/Debug/net8.0/ToDoAppp.Domain.pdb
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/obj/Debug/net8.0/ref/ToDoAppp.Domain.dll
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Domain/obj/Debug/net8.0/ToDoAppp.Domain.sourcelink.json

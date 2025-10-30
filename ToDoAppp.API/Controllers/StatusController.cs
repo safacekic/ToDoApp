@@ -7,6 +7,8 @@ namespace ToDoAppp.API.Controllers
 {
     [ApiController]
     [Route("api/statuses")]
+    [Produces("application/json")]
+
     public class StatusController : ControllerBase
     {
         private readonly IStatusService _service;

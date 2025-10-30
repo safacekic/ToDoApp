@@ -5,16 +5,18 @@ using ToDoAppp.Shared.Helpers;
 using ToDoAppp.Application.Dtos;
 using System.Linq;
 using System.Threading.Tasks;
+using Swashbuckle.AspNetCore.Annotations;
 
 [ApiController]
 [Route("api/todos")]
+[Produces("application/json")]
 
 
-public class TodoController : ControllerBase
+public class TodosController : ControllerBase
 {
     private readonly ITodoService _service;
 
-    public TodoController(ITodoService service)
+    public TodosController(ITodoService service)
     {
         _service = service;
     }
