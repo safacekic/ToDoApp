@@ -45,7 +45,7 @@ public class TodoService : ITodoService
     
     //Yeni metotlar
     
-    public async Task<List<TodoItemDto>> GetAllWithStatusAsync(int? statusId)
+   /* public async Task<List<TodoItemDto>> GetAllWithStatusAsync(int? statusId)
     {
         var query  = _context.TodoItems.AsQueryable();
         
@@ -66,7 +66,33 @@ public class TodoService : ITodoService
             StatusId = t.StatusId,
             StatusName = t.Status.Name //  yazı olarak dönüyor
         }).ToList();
-    }
+    }*/
+   
+   public async Task<List<TodoItemDto>> GetAllWithStatusAsync(int? statusId)
+   {
+       var query = _context.TodoItems
+           .Include(x => x.Status)
+           .Include(x => x.Category) // Category dahil ettik
+           .AsQueryable();
+
+       if (statusId.HasValue)
+           query = query.Where(x => x.StatusId == statusId.Value);
+
+       var results = await query.ToListAsync();
+
+       return results.Select(t => new TodoItemDto
+       {
+           Id = t.Id,
+           Title = t.Title,
+           Description = t.Description,
+           CreatedAt = t.CreatedAt,
+           StatusId = t.StatusId,
+           StatusName = t.Status.Name,
+           CategoryId = t.Category != null ? t.Category.Id : 0,
+           CategoryName = t.Category != null ? t.Category.Name : ""
+       }).ToList();
+   }
+
 
     public async Task<TodoItemDto?> GetByIdWithStatusAsync(int id)
     {

@@ -120,7 +120,7 @@ public class TodosController : ControllerBase
     }*/
    
    // Durum güncelleme (RESTful update)
-   [HttpPut("status/{id}")]
+  /* [HttpPut("status/{id}")]
    public async Task<IActionResult> UpdateStatus(int id, [FromBody] UpdateStatusDto dto)
    {
        var item = await _service.GetByIdAsync(id);
@@ -132,6 +132,30 @@ public class TodosController : ControllerBase
 
        return Ok(ApiResponseHelper.SuccessMessage("Durum güncellendi"));
    }
+*/
+  
+  [HttpPut("status/{id}")]
+  public async Task<IActionResult> UpdateStatus(int id, [FromBody] UpdateStatusDto dto)
+  {
+      // Todo kaydını al
+      var item = await _service.GetByIdAsync(id);
+      if (item == null)
+          return NotFound(ApiResponseHelper.Fail<TodoItem>("not_found", "Kayıt bulunamadı"));
+
+      // StatusId güncelle
+      item.StatusId = dto.StatusId;
+      await _service.UpdateAsync(item);
+
+      // Minimal response, ekstra DTO kullanmadan
+      var response = new
+      {
+          id = item.Id,
+          statusId = item.StatusId,
+          //statusName = item.Status.Name
+      };
+
+      return Ok(ApiResponseHelper.SuccessWithData(response));
+  }
 
     
 }
