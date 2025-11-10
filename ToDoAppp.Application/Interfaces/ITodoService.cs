@@ -10,8 +10,10 @@ public interface ITodoService
     Task UpdateAsync(TodoItem item);
     Task DeleteAsync(int id);
     
+    Task<List<TodoItemDto>> GetAllWithStatusAsync(int? statusId, string? sortBy, string? order);
+    Task<TodoItemDto> GetByIdWithStatusAsync(int id);
     
-    Task<List<TodoItemDto>> GetAllWithStatusAsync(int? statusId);
-    Task<TodoItemDto?> GetByIdWithStatusAsync(int id);
+   // Task<List<TodoItemDto>> GetAllWithStatusAsync(int? statusId);
+   // Task<TodoItemDto?> GetByIdWithStatusAsync(int id);
 
 }

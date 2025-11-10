@@ -19,7 +19,7 @@ public class TodosController : ControllerBase
     public TodosController(ITodoService service)
     {
         _service = service;
-    }
+    }   
 
     // ---------- GET /api/todo?statusId=1&sortBy=createdAt&order=desc ----------
     [HttpGet]
@@ -29,10 +29,10 @@ public class TodosController : ControllerBase
         [FromQuery] string? order = "desc"         // sıralama yönü
     )
     {
-        var items = await _service.GetAllWithStatusAsync(statusId);
+        var items = await _service.GetAllWithStatusAsync(statusId,sortBy, order);
 
         // 2) Sıralama
-        var sortKey = (sortBy ?? "createdAt").ToLower();
+       /* var sortKey = (sortBy ?? "createdAt").ToLower();
         var sortOrder = (order ?? "desc").ToLower();
 
         items = sortKey switch
@@ -48,7 +48,7 @@ public class TodosController : ControllerBase
             _ => sortOrder == "asc"
                 ? items.OrderBy(x => x.Id).ToList()
                 : items.OrderByDescending(x => x.Id).ToList()
-        };
+        };*/
 
         return Ok(ApiResponseHelper.SuccessWithData(items));
     }
