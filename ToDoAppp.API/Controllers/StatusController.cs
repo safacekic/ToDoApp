@@ -42,7 +42,7 @@ namespace ToDoAppp.API.Controllers
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, ApiResponseHelper.SuccessWithData(created));
         }
 
-        [HttpPut("{id}")]
+      /*  [HttpPut("{id}")]
         public IActionResult Update(int id, [FromBody] TodoStatus status)
         {
             try
@@ -54,7 +54,9 @@ namespace ToDoAppp.API.Controllers
             {
                 return NotFound(ApiResponseHelper.Fail<TodoStatus>("not_found", "Kayıt bulunamadı"));
             }
-        }
+        }*/
+      
+      
 
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)

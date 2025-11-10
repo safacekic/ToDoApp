@@ -106,7 +106,7 @@ public class TodosController : ControllerBase
     }
 
     // Durum değiştirme endpoint'i (örnek: /api/todo/status/5/3 → 5 numaralı görevin statusId=3 yapılır)
-    [HttpPut("status/{id}/{statusId}")]
+   /* [HttpPut("status/{id}/{statusId}")]
     public async Task<IActionResult> ChangeStatus(int id, int statusId)
     {
         var item = await _service.GetByIdAsync(id);
@@ -117,6 +117,21 @@ public class TodosController : ControllerBase
         await _service.UpdateAsync(item);
 
         return Ok(ApiResponseHelper.SuccessMessage("Durum güncellendi"));
-    }
+    }*/
+   
+   // Durum güncelleme (RESTful update)
+   [HttpPut("status/{id}")]
+   public async Task<IActionResult> UpdateStatus(int id, [FromBody] UpdateStatusDto dto)
+   {
+       var item = await _service.GetByIdAsync(id);
+       if (item == null)
+           return NotFound(ApiResponseHelper.Fail<TodoItem>("not_found", "Kayıt bulunamadı"));
+
+       item.StatusId = dto.StatusId;
+       await _service.UpdateAsync(item);
+
+       return Ok(ApiResponseHelper.SuccessMessage("Durum güncellendi"));
+   }
+
     
 }
