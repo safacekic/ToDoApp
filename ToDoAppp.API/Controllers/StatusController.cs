@@ -19,9 +19,9 @@ namespace ToDoAppp.API.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAll()
         {
-            var statuses = _service.GetAll();
+            var statuses = await _service.GetAllAsync();
             return Ok(ApiResponseHelper.SuccessWithData(statuses));
         }
 

@@ -11,7 +11,7 @@ public interface ITodoService
     Task DeleteAsync(int id);
     
     
-    Task<List<TodoItemDto>> GetAllWithStatusAsync();
+    Task<List<TodoItemDto>> GetAllWithStatusAsync(int? statusId);
     Task<TodoItemDto?> GetByIdWithStatusAsync(int id);
 
 }

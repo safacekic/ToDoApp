@@ -29,11 +29,7 @@ public class TodosController : ControllerBase
         [FromQuery] string? order = "desc"         // sıralama yönü
     )
     {
-        var items = await _service.GetAllWithStatusAsync();
-
-        // 1) Filtreleme
-        if (statusId.HasValue)
-            items = items.Where(x => x.StatusId == statusId.Value).ToList();
+        var items = await _service.GetAllWithStatusAsync(statusId);
 
         // 2) Sıralama
         var sortKey = (sortBy ?? "createdAt").ToLower();

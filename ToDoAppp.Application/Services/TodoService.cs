@@ -45,13 +45,19 @@ public class TodoService : ITodoService
     
     //Yeni metotlar
     
-    public async Task<List<TodoItemDto>> GetAllWithStatusAsync()
+    public async Task<List<TodoItemDto>> GetAllWithStatusAsync(int? statusId)
     {
-        var todos = await _context.TodoItems
-            .Include(t => t.Status) // Status tablosunu dahil et
-            .ToListAsync();
+        var query  = _context.TodoItems.AsQueryable();
+        
+        if (statusId.HasValue)
+            query = query.Where(x => x.StatusId == statusId.Value);
 
-        return todos.Select(t => new TodoItemDto
+
+        query = query.Include(x => x.Status);
+        
+        var results = await query.ToListAsync();
+        
+        return results.Select(t => new TodoItemDto
         {
             Id = t.Id,
             Title = t.Title,

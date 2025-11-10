@@ -3,6 +3,10 @@ using ToDoAppp.Domain.Entities;
 using ToDoAppp.Infrastructure.Data;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.EntityFrameworkCore;              // 🔹 Include() ve ToListAsync() için eklendi
+using ToDoAppp.Application.Dtos;
+using System.Threading.Tasks;                     // 🔹 async/await için eklendi
+
 
 namespace ToDoAppp.Application.Services
 {
@@ -14,10 +18,36 @@ namespace ToDoAppp.Application.Services
         {
             _context = context;
         }
-
+/*
         public IEnumerable<TodoStatus> GetAll()
         {
             return _context.Set<TodoStatus>().ToList();
+        }
+*/
+        public async Task<IEnumerable<StatusDto>> GetAllAsync()
+        {
+            // 🔹 EF Core ile Status ve ilişkili TodoItem'ları alıyoruz
+            var statuses = await _context.TodoStatuses
+                .Include(s => s.TodoItems)
+                .ToListAsync();
+
+            // 🔹 Veritabanı nesnelerini (entities) DTO'ya dönüştürüyoruz
+            var result = statuses.Select(s => new StatusDto
+            {
+                Id = s.Id,
+                Name = s.Name,
+                TodoItems = s.TodoItems.Select(t => new SimpleTodoDto
+                {
+                    Id = t.Id,
+                    Title = t.Title,
+                    Description = t.Description,
+                    CreatedAt = t.CreatedAt,
+                    StatusId = t.StatusId
+                }).ToList()
+            });
+
+            // 🔹 Sonuç artık sade: sadece Status ve TodoItem bilgileri
+            return result;
         }
 
         public TodoStatus? GetById(int id)
