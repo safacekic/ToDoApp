@@ -1,3 +1,9 @@
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.csproj.AssemblyReference.cache
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.AssemblyInfoInputs.cache
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.AssemblyInfo.cs
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.csproj.CoreCompileInputs.cache
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.sourcelink.json
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/bin/Debug/net8.0/ToDoAppp.Infrastructure.deps.json
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/bin/Debug/net8.0/ToDoAppp.Infrastructure.runtimeconfig.json
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/bin/Debug/net8.0/ToDoAppp.Infrastructure.dll
@@ -6,15 +12,9 @@
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/bin/Debug/net8.0/ToDoAppp.Shared.dll
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/bin/Debug/net8.0/ToDoAppp.Domain.pdb
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/bin/Debug/net8.0/ToDoAppp.Shared.pdb
-/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.csproj.AssemblyReference.cache
-/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
-/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.AssemblyInfoInputs.cache
-/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.AssemblyInfo.cs
-/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.csproj.CoreCompileInputs.cache
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.csproj.CopyComplete
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.dll
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/refint/ToDoAppp.Infrastructure.dll
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.pdb
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.genruntimeconfig.cache
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ref/ToDoAppp.Infrastructure.dll
-/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Infrastructure/obj/Debug/net8.0/ToDoAppp.Infrastructure.sourcelink.json

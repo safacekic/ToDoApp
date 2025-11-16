@@ -12,9 +12,9 @@
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Application/obj/Debug/net8.0/ToDoAppp.Application.AssemblyInfoInputs.cache
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Application/obj/Debug/net8.0/ToDoAppp.Application.AssemblyInfo.cs
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Application/obj/Debug/net8.0/ToDoAppp.Application.csproj.CoreCompileInputs.cache
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Application/obj/Debug/net8.0/ToDoAppp.Application.sourcelink.json
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Application/obj/Debug/net8.0/ToDoAppp.Application.csproj.CopyComplete
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Application/obj/Debug/net8.0/ToDoAppp.Application.dll
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Application/obj/Debug/net8.0/refint/ToDoAppp.Application.dll
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Application/obj/Debug/net8.0/ToDoAppp.Application.pdb
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Application/obj/Debug/net8.0/ref/ToDoAppp.Application.dll
-/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Application/obj/Debug/net8.0/ToDoAppp.Application.sourcelink.json

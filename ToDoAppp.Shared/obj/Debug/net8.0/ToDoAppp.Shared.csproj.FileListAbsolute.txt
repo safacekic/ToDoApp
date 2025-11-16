@@ -5,8 +5,8 @@
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Shared/obj/Debug/net8.0/ToDoAppp.Shared.AssemblyInfoInputs.cache
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Shared/obj/Debug/net8.0/ToDoAppp.Shared.AssemblyInfo.cs
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Shared/obj/Debug/net8.0/ToDoAppp.Shared.csproj.CoreCompileInputs.cache
+/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Shared/obj/Debug/net8.0/ToDoAppp.Shared.sourcelink.json
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Shared/obj/Debug/net8.0/ToDoAppp.Shared.dll
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Shared/obj/Debug/net8.0/refint/ToDoAppp.Shared.dll
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Shared/obj/Debug/net8.0/ToDoAppp.Shared.pdb
 /Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Shared/obj/Debug/net8.0/ref/ToDoAppp.Shared.dll
-/Users/valde/RiderProjects/ToDoAppp/ToDoAppp.Shared/obj/Debug/net8.0/ToDoAppp.Shared.sourcelink.json

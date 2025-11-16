@@ -16,4 +16,8 @@ public class TodoItem
     //Category Ekleme
     public int CategoryId { get; set; }
     public Category Category { get; set; } = null!;
+    
+    //Kullanıcı
+    public string UserId { get; set; } = null!;
+
 }

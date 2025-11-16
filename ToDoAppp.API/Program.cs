@@ -3,6 +3,11 @@ using ToDoAppp.Infrastructure.Data;
 using ToDoAppp.Application.Interfaces;
 using ToDoAppp.Application.Services;
 using ToDoAppp.Domain.Entities;
+using System.Text;
+using ToDoAppp.Infrastructure.Identity;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +18,31 @@ builder.Services.AddDbContext<TodoDbContext>(options =>
         b => b.MigrationsAssembly("ToDoAppp.Infrastructure")
     )
 );
+// 🔥 ADD: Identity
+builder.Services.AddIdentity<AppUser, IdentityRole>()
+    .AddEntityFrameworkStores<TodoDbContext>()
+    .AddDefaultTokenProviders();
+
+// 🔥 ADD: JWT Authentication
+builder.Services.AddAuthentication(options =>
+    {
+        options.DefaultAuthenticateScheme = "JwtBearer";
+        options.DefaultChallengeScheme = "JwtBearer";
+    })
+    .AddJwtBearer("JwtBearer", options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateAudience = false,
+            ValidateIssuer = false,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes("super-secret-key-123")
+            )
+        };
+    });
+
 // Services
 builder.Services.AddScoped<ITodoService, TodoService>();
 builder.Services.AddScoped<IStatusService, StatusService>();
@@ -59,12 +89,27 @@ var app = builder.Build();
 app.UseSwagger();
 app.UseSwaggerUI();
 
+// 🔥 ADD:
+app.UseAuthentication();
+
+app.UseAuthorization();
+
+app.UseHttpsRedirection();
+app.MapControllers();
+
 app.UseAuthorization();
 app.UseHttpsRedirection();
 app.MapControllers();
 
-// ✅ Runtime migration ve seed işlemi
+// Runtime migration
 using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<TodoDbContext>();
+    context.Database.Migrate();
+}
+
+// ✅ Runtime migration ve seed işlemi
+/*using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<TodoDbContext>();
 
@@ -92,6 +137,6 @@ using (var scope = app.Services.CreateScope())
         );
         context.SaveChanges();
     }
-}
+}*/
 
 app.Run();

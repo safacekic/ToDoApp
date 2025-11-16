@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using ToDoAppp.Domain.Entities;
+using ToDoAppp.Infrastructure.Identity;
 
 namespace ToDoAppp.Infrastructure.Data;
 
-public class TodoDbContext : DbContext
+public class TodoDbContext : IdentityDbContext<AppUser>
 {
     public TodoDbContext(DbContextOptions<TodoDbContext> options)
         : base(options) {}
@@ -15,13 +17,15 @@ public class TodoDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        // Status verilerini seed et
+
+        // Seed Status
         modelBuilder.Entity<TodoStatus>().HasData(
             new TodoStatus { Id = 1, Name = "Yapılacak" },
             new TodoStatus { Id = 2, Name = "Devam Ediyor" },
             new TodoStatus { Id = 3, Name = "Tamamlandı" }
         );
-        //Category verilerini seed et
+
+        // Seed Category
         modelBuilder.Entity<Category>().HasData(
             new Category { Id = 1, Name = "İş" },
             new Category { Id = 2, Name = "Kişisel" },
@@ -29,10 +33,12 @@ public class TodoDbContext : DbContext
             new Category { Id = 4, Name = "Alışveriş" },
             new Category { Id = 5, Name = "Eğitim" }
         );
-        // TodoItem ilişkiler ve Id otomatik artışı
+
+        // TodoItem config
         modelBuilder.Entity<TodoItem>(entity =>
         {
-            entity.Property(e => e.Id).ValueGeneratedOnAdd(); // <-- burada
+            entity.Property(e => e.Id).ValueGeneratedOnAdd();
+
             entity.HasOne(t => t.Status)
                 .WithMany(t => t.TodoItems)
                 .HasForeignKey(t => t.StatusId);
@@ -41,8 +47,5 @@ public class TodoDbContext : DbContext
                 .WithMany(t => t.TodoItems)
                 .HasForeignKey(t => t.CategoryId);
         });
-        
-        modelBuilder.Entity<TodoItem>().HasOne(t=>t.Status).WithMany(t => t.TodoItems).HasForeignKey(t=>t.StatusId);
-        modelBuilder.Entity<TodoItem>().HasOne(t => t.Category).WithMany(t => t.TodoItems).HasForeignKey(t => t.CategoryId);
     }
 }
