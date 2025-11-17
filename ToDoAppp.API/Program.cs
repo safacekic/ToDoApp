@@ -8,6 +8,7 @@ using ToDoAppp.Infrastructure.Identity;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.OpenApi.Models; // 🔥 EKLENDİ: Swagger OpenApi namespace
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +19,7 @@ builder.Services.AddDbContext<TodoDbContext>(options =>
         b => b.MigrationsAssembly("ToDoAppp.Infrastructure")
     )
 );
+
 // 🔥 ADD: Identity
 builder.Services.AddIdentity<AppUser, IdentityRole>()
     .AddEntityFrameworkStores<TodoDbContext>()
@@ -38,7 +40,7 @@ builder.Services.AddAuthentication(options =>
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes("super-secret-key-123")
+                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!)
             )
         };
     });
@@ -47,28 +49,50 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddScoped<ITodoService, TodoService>();
 builder.Services.AddScoped<IStatusService, StatusService>();
 
-//builder.Services.AddControllers();
-builder.Services.AddControllers()       // Bu kısımda tüm null ve error kısımlarını body'den kaldırmak için şimdilik sadece error gizlendi.
+builder.Services.AddControllers()
  .AddJsonOptions(options =>
 {
-    options.JsonSerializerOptions.DefaultIgnoreCondition =System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull;
+    options.JsonSerializerOptions.DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull;
 });
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+    c.SwaggerDoc("v1", new OpenApiInfo
     {
         Title = "ToDo API",
         Version = "v1"
+    });
+
+    // 🔥 ADD: Swagger JWT Authorize ekleme
+    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Description = "JWT Authorization header kullan. 'Bearer {token}' formatında gir.",
+        Name = "Authorization",
+        In = ParameterLocation.Header,
+        Type = SecuritySchemeType.ApiKey,
+        Scheme = "Bearer"
+    });
+
+    c.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
     });
 
     // Controller başlıklarını değiştirme
     c.TagActionsBy(api =>
     {
         var controllerName = api.ActionDescriptor.RouteValues["controller"];
-
-        // Manuel çoğullaştırma
         return new[]
         {
             controllerName switch
@@ -88,17 +112,14 @@ var app = builder.Build();
 
 app.UseSwagger();
 app.UseSwaggerUI();
+app.UseHttpsRedirection();
 
-// 🔥 ADD:
+// 🔥 ADD: Authentication middleware
 app.UseAuthentication();
 
 app.UseAuthorization();
 
-app.UseHttpsRedirection();
-app.MapControllers();
 
-app.UseAuthorization();
-app.UseHttpsRedirection();
 app.MapControllers();
 
 // Runtime migration
@@ -108,35 +129,7 @@ using (var scope = app.Services.CreateScope())
     context.Database.Migrate();
 }
 
-// ✅ Runtime migration ve seed işlemi
-/*using (var scope = app.Services.CreateScope())
-{
-    var context = scope.ServiceProvider.GetRequiredService<TodoDbContext>();
-
-    // 💡 Bu satır eklendi: eksik tablolar varsa oluşturur
-    context.Database.Migrate();
-
-    // Seed verileri
-    if (!context.Set<TodoStatus>().Any())
-    {
-        context.Set<TodoStatus>().AddRange(
-            new TodoStatus { Name = "To Do" },
-            new TodoStatus { Name = "In Progress" },
-            new TodoStatus { Name = "Completed" }
-        );
-        context.SaveChanges();
-    }
-    if (!context.Set<Category>().Any())
-    {
-        context.Set<Category>().AddRange(
-            new Category { Name = "İş" },
-            new Category { Name = "Kişisel" },
-            new Category { Name = "Sağlık" },
-            new Category { Name = "Alışveriş" },
-            new Category { Name = "Eğitim" }
-        );
-        context.SaveChanges();
-    }
-}*/
-
 app.Run();
+
+//eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0QG91dGxvb2suY29tIiwianRpIjoiZWM4N2U5ZjEtYTY0Ny00ZGRhLTk2NTktNDBmNjk2Zjc3NzgxIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvbmFtZWlkZW50aWZpZXIiOiI5MTkwMzIzMC1hYzVlLTRmMzYtOGM3Ni1hNzZlMmUxM2FiNDkiLCJleHAiOjE3NjMzNDAwMjZ9.sEm6tVCpCIdmq3943xTmkgBROv6QFJL5wGDmMdaUwR0
+//test@outlook.com Test123!

@@ -24,7 +24,7 @@ namespace ToDoAppp.Application.Services
             return _context.Set<TodoStatus>().ToList();
         }
 */
-        public async Task<IEnumerable<StatusDto>> GetAllAsync()
+        public async Task<IEnumerable<StatusDto>> GetAllAsync(string userId)
         {
             // 🔹 EF Core ile Status ve ilişkili TodoItem'ları alıyoruz
             var statuses = await _context.TodoStatuses
@@ -36,7 +36,7 @@ namespace ToDoAppp.Application.Services
             {
                 Id = s.Id,
                 Name = s.Name,
-                TodoItems = s.TodoItems.Select(t => new SimpleTodoDto
+                TodoItems = s.TodoItems.Where(t=>t.UserId.ToString()==userId).Select(t=>new SimpleTodoDto
                 {
                     Id = t.Id,
                     Title = t.Title,

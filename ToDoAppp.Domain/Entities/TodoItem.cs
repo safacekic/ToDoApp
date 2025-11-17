@@ -1,4 +1,5 @@
 namespace ToDoAppp.Domain.Entities;
+//using ToDoAppp.Infrastructure.Identity;
 
 public class TodoItem
 {
@@ -19,5 +20,5 @@ public class TodoItem
     
     //Kullanıcı
     public string UserId { get; set; } = null!;
-
+   // public AppUser User { get; set; } = null!;
 }

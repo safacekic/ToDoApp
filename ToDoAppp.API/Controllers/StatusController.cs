@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ToDoAppp.Application.Interfaces;
 using ToDoAppp.Domain.Entities;
@@ -19,9 +20,14 @@ namespace ToDoAppp.API.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         public async Task<IActionResult> GetAll()
         {
-            var statuses = await _service.GetAllAsync();
+            var userId = User.FindFirst("sub")?.Value;  // JWT’den userId al
+            if (userId == null)
+                return Unauthorized(ApiResponseHelper.Fail<string>("unauthorized", "Kullanıcı bulunamadı"));
+
+            var statuses = await _service.GetAllAsync(userId); // 🔹 userId ile çağır
             return Ok(ApiResponseHelper.SuccessWithData(statuses));
         }
 
