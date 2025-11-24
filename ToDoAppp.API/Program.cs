@@ -15,7 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 // DbContext
 builder.Services.AddDbContext<TodoDbContext>(options =>
     options.UseNpgsql(
-        "Host=localhost;Port=5455;Database=postgres;Username=postgres;Password=postgrespw;TrustServerCertificate=false",
+        "Host=localhost;Port=5455;Database=todo;Username=postgres;Password=postgrespw;TrustServerCertificate=false",
         b => b.MigrationsAssembly("ToDoAppp.Infrastructure")
     )
 );

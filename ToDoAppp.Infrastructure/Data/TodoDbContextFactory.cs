@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
           var optionsBuilder = new DbContextOptionsBuilder<TodoDbContext>();
 
           optionsBuilder.UseNpgsql(
-            "Host=localhost;Port=5455;Database=postgres;Username=postgres;Password=postgrespw;TrustServerCertificate=true",
+            "Host=localhost;Port=5455;Database=todo;Username=postgres;Password=postgrespw;TrustServerCertificate=true",
             b => b.MigrationsAssembly("ToDoAppp.Infrastructure")
           );
 

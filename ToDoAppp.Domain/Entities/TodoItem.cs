@@ -9,6 +9,7 @@ public class TodoItem
     public string? Description { get; set; } //Açıklama
     
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? DueDate { get; set; }  
    
     //Statu ilişki IsCompleted kalktı- Foreign Key
     public int StatusId { get; set; }
