@@ -22,4 +22,9 @@ public class TodoItem
     //Kullanıcı
     public string UserId { get; set; } = null!;
    // public AppUser User { get; set; } = null!;
+
+
+   public bool IsCompleted => StatusId == 3;
+   public bool IsOverdue => DueDate.HasValue && DueDate.Value < DateTime.UtcNow && !IsCompleted;
+
 }

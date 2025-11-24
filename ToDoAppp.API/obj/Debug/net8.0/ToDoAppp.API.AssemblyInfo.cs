@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ToDoAppp.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7b2facfb7b2ca592a3ddec2e7ce32b395d9071fb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4ba785d80c712f05457cb5942da122f3aab3c5c")]
 [assembly: System.Reflection.AssemblyProductAttribute("ToDoAppp.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ToDoAppp.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

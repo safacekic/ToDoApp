@@ -48,6 +48,7 @@ builder.Services.AddAuthentication(options =>
 // Services
 builder.Services.AddScoped<ITodoService, TodoService>();
 builder.Services.AddScoped<IStatusService, StatusService>();
+builder.Services.AddScoped<IReportService, ReportService>();
 
 builder.Services.AddControllers()
  .AddJsonOptions(options =>
