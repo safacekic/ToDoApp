@@ -48,7 +48,7 @@ namespace ToDoAppp.API.Controllers
             if (!result.Succeeded)
                 return Unauthorized(new { message = "Invalid credentials" }); // Değişiklik: JSON formatında dönüyor
 
-            // 🔹 JWT token oluşturma (daha sade)
+            // JWT token oluşturma 
             var claims = new[]
             {
                 new Claim(JwtRegisteredClaimNames.Sub, user.UserName),

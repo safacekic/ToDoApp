@@ -18,20 +18,15 @@ namespace ToDoAppp.Application.Services
         {
             _context = context;
         }
-/*
-        public IEnumerable<TodoStatus> GetAll()
-        {
-            return _context.Set<TodoStatus>().ToList();
-        }
-*/
+
         public async Task<IEnumerable<StatusDto>> GetAllAsync(string userId)
         {
-            // 🔹 EF Core ile Status ve ilişkili TodoItem'ları alıyoruz
+            // EF Core ile Status ve ilişkili TodoItem'ları alıyoruz
             var statuses = await _context.TodoStatuses
                 .Include(s => s.TodoItems)
                 .ToListAsync();
 
-            // 🔹 Veritabanı nesnelerini (entities) DTO'ya dönüştürüyoruz
+            // Veritabanı nesnelerini (entities) DTO'ya dönüştürüyoruz
             var result = statuses.Select(s => new StatusDto
             {
                 Id = s.Id,
@@ -46,7 +41,7 @@ namespace ToDoAppp.Application.Services
                 }).ToList()
             });
 
-            // 🔹 Sonuç artık sade: sadece Status ve TodoItem bilgileri
+            // Sonuç artık sade: sadece Status ve TodoItem bilgileri
             return result;
         }
 

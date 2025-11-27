@@ -14,11 +14,8 @@ public interface ITodoService
 
     Task<List<TodoItemDto>> GetAllWithStatusAsync(int? statusId, string? sortBy, string? order);
     Task<TodoItemDto> GetByIdWithStatusAsync(int id);
-    
-   // Task<List<TodoItemDto>> GetAllWithStatusAsync(int? statusId);
-   // Task<TodoItemDto?> GetByIdWithStatusAsync(int id);
 
-   // 🔹 Kullanıcıya özel metodlar
+   // Kullanıcıya özel metodlar
    Task<List<TodoItemDto>> GetAllWithStatusByUserAsync(string userId, int? statusId, string? sortBy, string? order);
    Task<TodoItemDto?> GetByIdWithStatusAndUserAsync(int id, string userId);
 
