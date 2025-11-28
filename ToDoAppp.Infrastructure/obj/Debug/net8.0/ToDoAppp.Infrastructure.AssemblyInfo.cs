@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ToDoAppp.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4ba785d80c712f05457cb5942da122f3aab3c5c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0f22f3a6bdb8a4b3d92bc932348ec8c8450facee")]
 [assembly: System.Reflection.AssemblyProductAttribute("ToDoAppp.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ToDoAppp.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

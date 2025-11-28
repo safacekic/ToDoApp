@@ -8,7 +8,7 @@ using ToDoAppp.Infrastructure.Identity;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.OpenApi.Models; // 🔥 EKLENDİ: Swagger OpenApi namespace
+using Microsoft.OpenApi.Models; //Swagger OpenApi namespace
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,12 +20,12 @@ builder.Services.AddDbContext<TodoDbContext>(options =>
     )
 );
 
-// 🔥 ADD: Identity
+//ADD: Identity
 builder.Services.AddIdentity<AppUser, IdentityRole>()
     .AddEntityFrameworkStores<TodoDbContext>()
     .AddDefaultTokenProviders();
 
-// 🔥 ADD: JWT Authentication
+//ADD: JWT Authentication
 builder.Services.AddAuthentication(options =>
     {
         options.DefaultAuthenticateScheme = "JwtBearer";
@@ -65,7 +65,7 @@ builder.Services.AddSwaggerGen(c =>
         Version = "v1"
     });
 
-    // 🔥 ADD: Swagger JWT Authorize ekleme
+    // ADD: Swagger JWT Authorize ekleme
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Description = "JWT Authorization header kullan. 'Bearer {token}' formatında gir.",
@@ -115,7 +115,7 @@ app.UseSwagger();
 app.UseSwaggerUI();
 app.UseHttpsRedirection();
 
-// 🔥 ADD: Authentication middleware
+// ADD: Authentication middleware
 app.UseAuthentication();
 
 app.UseAuthorization();
@@ -131,6 +131,3 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
-
-//eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0QG91dGxvb2suY29tIiwianRpIjoiZWM4N2U5ZjEtYTY0Ny00ZGRhLTk2NTktNDBmNjk2Zjc3NzgxIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvbmFtZWlkZW50aWZpZXIiOiI5MTkwMzIzMC1hYzVlLTRmMzYtOGM3Ni1hNzZlMmUxM2FiNDkiLCJleHAiOjE3NjMzNDAwMjZ9.sEm6tVCpCIdmq3943xTmkgBROv6QFJL5wGDmMdaUwR0
-//test@outlook.com Test123!
