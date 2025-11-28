@@ -1,5 +1,4 @@
 namespace ToDoAppp.Application.Dtos;
-// Statü tablosunda yazıyla yazan durum
 public class TodoItemDto
 {
     public int Id { get; set; }

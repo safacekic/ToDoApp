@@ -6,7 +6,6 @@ namespace ToDoAppp.Application.Interfaces
 {
     public interface IStatusService
     {
-       // IEnumerable<TodoStatus> GetAll();
        Task<IEnumerable<StatusDto>> GetAllAsync(string userId);
         TodoStatus? GetById(int id);
         TodoStatus Add(TodoStatus status);

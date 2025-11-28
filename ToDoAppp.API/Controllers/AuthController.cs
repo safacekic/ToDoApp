@@ -42,11 +42,11 @@ namespace ToDoAppp.API.Controllers
         {
             var user = await _userManager.FindByEmailAsync(model.Email);
             if (user == null)
-                return Unauthorized(new { message = "Invalid credentials" }); // Değişiklik: JSON formatında dönüyor
+                return Unauthorized(new { message = "Invalid credentials" }); //JSON formatında dönüyor
 
             var result = await _signInManager.CheckPasswordSignInAsync(user, model.Password, false);
             if (!result.Succeeded)
-                return Unauthorized(new { message = "Invalid credentials" }); // Değişiklik: JSON formatında dönüyor
+                return Unauthorized(new { message = "Invalid credentials" }); // JSON formatında dönüyor
 
             // JWT token oluşturma 
             var claims = new[]
@@ -56,7 +56,7 @@ namespace ToDoAppp.API.Controllers
                 new Claim(ClaimTypes.NameIdentifier, user.Id)
             };
 
-            // Değişiklik: Configuration’dan Key alıyoruz, Issuer/Audience opsiyonel
+            // Configuration’dan Key alıyoruz, Issuer/Audience opsiyonel
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 

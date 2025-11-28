@@ -27,7 +27,7 @@ namespace ToDoAppp.API.Controllers
             if (userId == null)
                 return Unauthorized(ApiResponseHelper.Fail<string>("unauthorized", "Kullanıcı bulunamadı"));
 
-            var statuses = await _service.GetAllAsync(userId); // 🔹 userId ile çağır
+            var statuses = await _service.GetAllAsync(userId); //userId ile çağır
             return Ok(ApiResponseHelper.SuccessWithData(statuses));
         }
 
@@ -47,21 +47,6 @@ namespace ToDoAppp.API.Controllers
             var created = _service.Add(status);
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, ApiResponseHelper.SuccessWithData(created));
         }
-
-      /*  [HttpPut("{id}")]
-        public IActionResult Update(int id, [FromBody] TodoStatus status)
-        {
-            try
-            {
-                var updated = _service.Update(id, status);
-                return Ok(ApiResponseHelper.SuccessWithData(updated));
-            }
-            catch (KeyNotFoundException)
-            {
-                return NotFound(ApiResponseHelper.Fail<TodoStatus>("not_found", "Kayıt bulunamadı"));
-            }
-        }*/
-      
       
 
         [HttpDelete("{id}")]

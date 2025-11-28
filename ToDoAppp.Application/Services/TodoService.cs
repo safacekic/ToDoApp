@@ -18,7 +18,7 @@ public class TodoService : ITodoService
         _context = context;
     }
 
-    // --- Tüm görevleri al (Admin veya genel kullanım) ---
+    // Tüm görevleri al (Admin veya genel kullanım) 
     public async Task<List<TodoItem>> GetAllAsync() =>
         await _context.TodoItems.ToListAsync();
 
@@ -47,7 +47,7 @@ public class TodoService : ITodoService
         }
     }
 
-    // --- Kullanıcıya özel görevler ---
+    // Kullanıcıya özel görevler
     public async Task<List<TodoItemDto>> GetAllWithStatusByUserAsync(string userId, int? statusId, string? sortBy, string? order)
     {
         var query = _context.TodoItems
@@ -118,7 +118,7 @@ public class TodoService : ITodoService
         };
     }
     
-    // 🔹 Kullanıcıya özel TodoItem entity’sini getir (DTO değil)
+    // Kullanıcıya özel TodoItem entity’sini getir (DTO değil)
     public async Task<TodoItem?> GetByIdAndUserAsync(int id, string userId)
     {
         return await _context.TodoItems
@@ -128,7 +128,7 @@ public class TodoService : ITodoService
     }
 
 
-    // --- Genel görevler (Admin veya filtrelenmiş) ---
+    // Genel görevler (Admin veya filtrelenmiş)
     public async Task<List<TodoItemDto>> GetAllWithStatusAsync(int? statusId, string? sortBy, string? order)
     {
         var query = _context.TodoItems

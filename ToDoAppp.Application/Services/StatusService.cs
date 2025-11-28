@@ -3,9 +3,9 @@ using ToDoAppp.Domain.Entities;
 using ToDoAppp.Infrastructure.Data;
 using System.Collections.Generic;
 using System.Linq;
-using Microsoft.EntityFrameworkCore;              // 🔹 Include() ve ToListAsync() için eklendi
+using Microsoft.EntityFrameworkCore;              
 using ToDoAppp.Application.Dtos;
-using System.Threading.Tasks;                     // 🔹 async/await için eklendi
+using System.Threading.Tasks;                     
 
 
 namespace ToDoAppp.Application.Services

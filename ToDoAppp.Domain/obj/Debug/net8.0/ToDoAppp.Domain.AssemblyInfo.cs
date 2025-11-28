@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ToDoAppp.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4ba785d80c712f05457cb5942da122f3aab3c5c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7bcc4232bdb9acecad329d0cddcf904b0cce2a02")]
 [assembly: System.Reflection.AssemblyProductAttribute("ToDoAppp.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ToDoAppp.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
